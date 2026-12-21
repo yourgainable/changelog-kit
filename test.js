@@ -9,3 +9,17 @@ assert.ok(!r.text.includes('<html>'));
 assert.equal(notes('','').text,'');
 assert.match(notes('BREAKING CHANGE: renamed','').text,/Unreleased[\s\S]+Breaking changes/);
 console.log('Changelog Kit checks passed');
+
+// Keep the worked example in the guide in sync with the Markdown renderer.
+const fs = require('node:fs');
+const guide = fs.readFileSync(__dirname + '/README.md', 'utf8');
+const input = guide.match(/```text\n([\s\S]*?)\n```/)[1];
+const expected = guide.match(/```markdown\n([\s\S]*?)\n```/)[1];
+const example = notes(input, 'v1.0.0');
+assert.equal(example.text.trim(), expected);
+assert.equal(example.skipped, 1);
+assert.equal(example.count, 3);
+assert.equal(notes('Merge branch main\nMerge pull request #10', '').text, '');
+assert.match(notes('perf: parse faster\nchore: lint', 'v3').text, /## Performance[\s\S]+## Maintenance/);
+assert.equal(notes('fix: café\r\nfix: café', '').count, 1);
+console.log('Release note examples passed');
