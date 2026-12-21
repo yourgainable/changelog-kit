@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changelog Kit · Turn commits into release notes</title><style>:root{--accent:#5946cb}
+*{box-sizing:border-box}body{margin:0;background:#f6f8fa;color:#1c2434;font:16px/1.55 system-ui,sans-serif}
+main,nav{width:min(1120px,92%);margin:auto}header{background:white;border-bottom:1px solid #e2e6ed}
+nav,.top,.buttons,form,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav,.top{justify-content:space-between}
+nav{min-height:70px;font-size:15px}nav b{font-size:19px;letter-spacing:-.7px}nav b:before{content:'↳';display:inline-block;padding:2px 10px;color:white;background:var(--accent);margin-right:10px;border-radius:9px}
+a{color:var(--accent);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+h1{font-size:clamp(28px,4vw,43px);letter-spacing:-1.7px;margin:40px 0 8px;line-height:1.2}
+h2{font-size:18px;margin:0}p,small{color:#58647a;margin:0 0 20px}small{display:block;font-size:14px;margin-top:12px}
+section,article,form{background:white;border-radius:16px;border:1px solid #dee3ec;padding:22px;margin:20px 0;box-shadow:0 3px 10px #1b263207}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid section{min-width:0;margin:0}
+button,input,textarea,select{font:inherit;color:inherit;border:1px solid #ced6e2;border-radius:9px;background:white;max-width:100%;padding:10px 13px}
+button{cursor:pointer;font-weight:600;font-size:14px}button:hover{border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.5;cursor:default}
+.primary,.primary:hover{background:var(--accent);border-color:var(--accent);color:white}
+textarea{display:block;width:100%;min-height:315px;resize:vertical;font:14px/1.65 ui-monospace,monospace;margin:16px 0;background:#f9fafc}
+label{font-size:14px;font-weight:600}label input{margin:6px 0;width:100%;font-weight:400}code{background:#e9edf5;border-radius:5px;padding:3px 6px;overflow-wrap:anywhere}
+.buttons{margin:14px 0}#status{color:var(--accent);font-size:15px;margin:12px 0;overflow-wrap:anywhere}
+form label{flex:1}form{align-items:end}form button{height:45px;margin-bottom:6px}
+.filters{margin:26px 0 10px}.filters label{display:flex;align-items:center;gap:7px}.filters input{width:auto}
+article{margin:10px 0;padding:16px 20px;overflow-wrap:anywhere}article small{margin:6px 0 0}
+.chip{background:#ebf4fc;color:#256294;font-size:12px;padding:4px 8px;border-radius:6px;display:inline-block}
+footer{padding:24px 0;font-size:14px;color:#58647a}
+@media(max-width:700px){.grid{grid-template-columns:1fr}textarea{min-height:220px}form{display:block}nav{font-size:13px}nav b{font-size:16px}section{padding:16px}h1{margin-top:24px}}
+</style></head>
+<body><header><nav><b>Changelog Kit</b><a href="https://github.com/yourgainable/changelog-kit">Source on GitHub ↗</a></nav></header>
+<main><h1>Turn commits into release notes</h1><p>Paste git log or Conventional Commits. Edit the grouped Markdown and save it locally. Your input stays in this browser.</p><div class="buttons"><label>Version <input id="version" maxlength="45" value="v0.1.0"></label>
+<button id="sample">Load example</button><button id="clear">Clear</button></div>
+<div class="grid"><section><h2>Commit messages</h2>
+<textarea id="input" aria-label="Commit messages" spellcheck="false" placeholder="feat: add monthly export&#10;fix: handle blank rows"></textarea>
+<small>One subject per line. Try <code>git log --oneline -30</code></small>
+<button class="primary" id="make">Generate notes →</button></section>
+<section><h2>Release notes</h2><textarea id="output" spellcheck="false" aria-label="Release notes" placeholder="Your Markdown will appear here."></textarea>
+<div class="buttons"><button id="copy" class="primary">Copy Markdown</button><button id="save">Download .md</button></div></section></div>
+<div role="status" id="status"></div><small>Review before posting. Generating again replaces edited notes. Exact duplicate subjects and standard merge summaries are skipped.</small>
+
+<footer><a href="https://yourgainable.github.io/oss-activity-brief/">OSS Activity Brief ↗</a> · MIT licensed</footer></main>
+<script src="tool.js"></script></body></html>

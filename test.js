@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const {notes}=require('./tool.js');
+const r=notes('fa120ea feat(ui): add list\r\nfeat(ui): add list\nfix!: migrate data\nMerge pull request #12\nraw <html>','v2');
+assert.equal(r.count,3);
+assert.equal(r.skipped,2);
+assert.ok(r.text.indexOf('Breaking changes')<r.text.indexOf('Features'));
+assert.ok(r.text.includes('**ui** — add list'));
+assert.ok(!r.text.includes('<html>'));
+assert.equal(notes('','').text,'');
+assert.match(notes('BREAKING CHANGE: renamed','').text,/Unreleased[\s\S]+Breaking changes/);
+console.log('Changelog Kit checks passed');
